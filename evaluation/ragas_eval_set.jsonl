@@ -1,0 +1,44 @@
+{"question": "How long after buying can I ask for my money back?", "reference_context": "Customers can request a full refund within 30 days of purchase.", "source": "refunds.md"}
+{"question": "Which order statuses qualify for a refund?", "reference_context": "Only orders in delivered or shipped status are eligible for a refund.", "source": "refunds.md"}
+{"question": "Can I get a refund on a digital item I already activated?", "reference_context": "Digital items that have been activated cannot be refunded.", "source": "refunds.md"}
+{"question": "How many working days does it take to process an approved refund?", "reference_context": "Approved refunds are processed within 5 business days.", "source": "refunds.md"}
+{"question": "What does standard delivery cost and how long does it take?", "reference_context": "Standard shipping takes 5 to 7 business days and costs $4.99.", "source": "shipping.md"}
+{"question": "How fast is express delivery and what is the price?", "reference_context": "Express shipping takes 2 business days and costs $14.99.", "source": "shipping.md"}
+{"question": "What order total gets me free standard shipping?", "reference_context": "Orders over $75 qualify for free standard shipping.", "source": "shipping.md"}
+{"question": "Which countries do you deliver to?", "reference_context": "We ship to the United States, Canada and the United Kingdom only.", "source": "shipping.md"}
+{"question": "How much is the Starter plan and what support does it include?", "reference_context": "The Starter plan costs $29.99 per month and includes email support.", "source": "plans.md"}
+{"question": "What is the monthly price of Pro?", "reference_context": "The Pro plan costs $99.99 per month and includes priority support.", "source": "plans.md"}
+{"question": "Which plan comes with a dedicated support manager?", "reference_context": "The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.", "source": "plans.md"}
+{"question": "Is there a discount if I pay yearly?", "reference_context": "Annual billing gives a 15 percent discount on any plan.", "source": "plans.md"}
+{"question": "How many API calls per minute does the Standard plan permit?", "reference_context": "The Standard plan allows 100 API requests per minute.", "source": "api.md"}
+{"question": "What is the per-minute API cap for Enterprise?", "reference_context": "The Enterprise plan allows 1000 API requests per minute.", "source": "api.md"}
+{"question": "How can I see how much of my API quota is left?", "reference_context": "Every API response includes rate limit headers showing the remaining quota.", "source": "api.md"}
+{"question": "What status code do I get when I exceed the rate limit?", "reference_context": "Requests over the limit receive an HTTP 429 status code.", "source": "api.md"}
+{"question": "How long is a password reset link valid?", "reference_context": "Password reset links expire after 24 hours.", "source": "password.md"}
+{"question": "What happens after several wrong password attempts?", "reference_context": "Accounts are locked for 15 minutes after 5 failed sign-in attempts.", "source": "password.md"}
+{"question": "Where do I turn on two-factor authentication?", "reference_context": "Two-factor authentication can be enabled from the Security tab in account settings.", "source": "password.md"}
+{"question": "When do invoices get sent out?", "reference_context": "Invoices are emailed on the first day of each billing cycle.", "source": "invoices.md"}
+{"question": "Can I pay by bank transfer on a monthly plan?", "reference_context": "Payments are accepted by credit card and bank transfer; bank transfer is available only on annual plans.", "source": "invoices.md"}
+{"question": "How often is a failed card payment retried?", "reference_context": "Failed card payments are retried automatically three times over seven days.", "source": "invoices.md"}
+{"question": "Where can I download a VAT invoice?", "reference_context": "VAT invoices can be downloaded as PDF from the Billing page.", "source": "invoices.md"}
+{"question": "If I cancel, when does my access end?", "reference_context": "A subscription can be cancelled at any time and stays active until the end of the paid period.", "source": "cancel.md"}
+{"question": "Do I get money back for the unused days after cancelling?", "reference_context": "Cancelling does not trigger a prorated refund for the unused part of the period.", "source": "cancel.md"}
+{"question": "How long is my data stored after I cancel?", "reference_context": "Account data is kept for 60 days after cancellation and then permanently deleted.", "source": "cancel.md"}
+{"question": "How quickly does Starter email support respond?", "reference_context": "Email support replies within 1 business day on Starter.", "source": "support.md"}
+{"question": "What is the response time for Pro support?", "reference_context": "Pro customers get priority replies within 4 business hours.", "source": "support.md"}
+{"question": "When can Enterprise customers call support?", "reference_context": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.", "source": "support.md"}
+{"question": "How is stored customer data encrypted?", "reference_context": "Customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher.", "source": "security.md"}
+{"question": "How long do you keep audit logs?", "reference_context": "Audit logs are retained for 12 months.", "source": "security.md"}
+{"question": "How long does a data export request take?", "reference_context": "Data exports are available on request and delivered within 10 business days.", "source": "security.md"}
+{"question": "Until when can I cancel an order without a fee?", "reference_context": "Orders can be cancelled free of charge until they move to shipped status.", "source": "orders.md"}
+{"question": "What prefix do tracking numbers start with?", "reference_context": "Tracking numbers are emailed once an order ships and begin with the prefix TRK.", "source": "orders.md"}
+{"question": "Can I change my delivery address after the order ships?", "reference_context": "Address changes are possible only while the order is in processing status.", "source": "orders.md"}
+{"question": "What is the return window for physical goods?", "reference_context": "Physical items can be returned within 14 days of delivery in original packaging.", "source": "returns.md"}
+{"question": "Who pays for return shipping if the item is defective?", "reference_context": "Return shipping is free for defective items and costs $6.99 otherwise.", "source": "returns.md"}
+{"question": "How soon is an exchange sent after you receive my return?", "reference_context": "Exchanges are shipped within 3 business days of receiving the returned item.", "source": "returns.md"}
+{"question": "How many users are included in Pro and what do extra seats cost?", "reference_context": "The Pro plan includes up to 10 team members; additional seats cost $8 per month.", "source": "teams.md"}
+{"question": "Which roles can team admins assign?", "reference_context": "Team admins can assign the roles Owner, Admin and Viewer.", "source": "teams.md"}
+{"question": "Who is allowed to delete a workspace?", "reference_context": "Only the Owner role can change billing details or delete the workspace.", "source": "teams.md"}
+{"question": "Which tools have native integrations?", "reference_context": "Native integrations are available for Slack, Jira and Salesforce.", "source": "integrations.md"}
+{"question": "How many times are failed webhook deliveries retried?", "reference_context": "Webhooks retry failed deliveries up to 5 times with exponential backoff.", "source": "integrations.md"}
+{"question": "Is SAML single sign-on available on Pro?", "reference_context": "Single sign-on through SAML 2.0 is available on the Enterprise plan only.", "source": "integrations.md"}
