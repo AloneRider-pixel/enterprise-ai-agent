@@ -1,19 +1,19 @@
 {
   "summary": {
-    "eval_set_size": 44,
+    "eval_set_size": 57,
     "kb_documents": 13,
-    "kb_chunks": 44,
+    "kb_chunks": 57,
     "top_k": 3,
-    "hit_at_1": 0.6364,
-    "hit_at_3": 0.8864,
-    "mrr": 0.75,
-    "ragas_non_llm_context_recall": 0.8864,
-    "ragas_non_llm_context_precision": 0.75,
+    "hit_at_1": 0.6667,
+    "hit_at_3": 0.9123,
+    "mrr": 0.7749,
+    "ragas_non_llm_context_recall": 0.9123,
+    "ragas_non_llm_context_precision": 0.7749,
     "generator_model": "openai/gpt-oss-20b",
     "judge_model": "openai/gpt-oss-120b",
-    "ragas_faithfulness": 0.8523,
-    "ragas_llm_context_recall": 0.8864,
-    "judge_scored_samples": 44
+    "ragas_faithfulness": 0.9035,
+    "ragas_llm_context_recall": 0.9123,
+    "judge_scored_samples": 57
   },
   "samples": [
     {
@@ -68,7 +68,7 @@
       "rank": 2,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.49999999995,
-      "answer": "Orders in **delivered** or **shipped** status qualify for a refund.",
+      "answer": "Only orders that are in **delivered** or **shipped** status qualify for a refund.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -88,16 +88,16 @@
           "source": "refunds.md"
         },
         {
-          "text": "Subscription Plans: Annual billing gives a 15 percent discount on any plan.",
-          "raw": "Annual billing gives a 15 percent discount on any plan.",
-          "source": "plans.md"
+          "text": "Refund Policy: Refund status can be checked from the Orders page once a request is submitted.",
+          "raw": "Refund status can be checked from the Orders page once a request is submitted.",
+          "source": "refunds.md"
         }
       ],
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "No. Digital items that have been activated cannot be refunded.",
-      "faithfulness": 0.0,
+      "answer": "No, you cannot get a refund on a digital item that has already been activated.",
+      "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
     {
@@ -139,22 +139,22 @@
           "source": "cancel.md"
         },
         {
-          "text": "Returns of Physical Items: Physical items can be returned within 14 days of delivery in original packaging.",
-          "raw": "Physical items can be returned within 14 days of delivery in original packaging.",
-          "source": "returns.md"
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
         },
         {
-          "text": "Team Accounts: The Pro plan includes up to 10 team members; additional seats cost $8 per month.",
-          "raw": "The Pro plan includes up to 10 team members; additional seats cost $8 per month.",
-          "source": "teams.md"
+          "text": "Shipping: Standard shipping takes 5 to 7 business days and costs $4.99.",
+          "raw": "Standard shipping takes 5 to 7 business days and costs $4.99.",
+          "source": "shipping.md"
         }
       ],
-      "rank": null,
-      "non_llm_context_recall": 0.0,
-      "non_llm_context_precision": 0.0,
-      "answer": "I’m sorry, but I don’t have that information.",
-      "faithfulness": 0.0,
-      "llm_context_recall": 0.0
+      "rank": 3,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.3333333333,
+      "answer": "Standard delivery costs $4.99 and takes 5 to 7 business days.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
     },
     {
       "question": "How fast is express delivery and what is the price?",
@@ -162,24 +162,24 @@
       "source": "shipping.md",
       "contexts": [
         {
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
+        },
+        {
           "text": "Shipping: Express shipping takes 2 business days and costs $14.99.",
           "raw": "Express shipping takes 2 business days and costs $14.99.",
           "source": "shipping.md"
         },
         {
-          "text": "Cancellation: Account data is kept for 60 days after cancellation and then permanently deleted.",
-          "raw": "Account data is kept for 60 days after cancellation and then permanently deleted.",
-          "source": "cancel.md"
-        },
-        {
-          "text": "Integrations: Single sign-on through SAML 2.0 is available on the Enterprise plan only.",
-          "raw": "Single sign-on through SAML 2.0 is available on the Enterprise plan only.",
-          "source": "integrations.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         }
       ],
-      "rank": 1,
+      "rank": 2,
       "non_llm_context_recall": 1.0,
-      "non_llm_context_precision": 0.9999999999,
+      "non_llm_context_precision": 0.49999999995,
       "answer": "Express delivery takes 2 business days and costs $14.99.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
@@ -228,15 +228,15 @@
           "source": "integrations.md"
         },
         {
-          "text": "Shipping: Standard shipping takes 5 to 7 business days and costs $4.99.",
-          "raw": "Standard shipping takes 5 to 7 business days and costs $4.99.",
-          "source": "shipping.md"
+          "text": "Integrations: The Slack integration posts notifications to a channel chosen during setup.",
+          "raw": "The Slack integration posts notifications to a channel chosen during setup.",
+          "source": "integrations.md"
         }
       ],
       "rank": null,
       "non_llm_context_recall": 0.0,
       "non_llm_context_precision": 0.0,
-      "answer": "I don't know.",
+      "answer": "I’m sorry, but I don’t know.",
       "faithfulness": 0.0,
       "llm_context_recall": 0.0
     },
@@ -251,9 +251,9 @@
           "source": "plans.md"
         },
         {
-          "text": "Support Hours: Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
-          "raw": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
-          "source": "support.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         },
         {
           "text": "Subscription Plans: The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.",
@@ -274,14 +274,14 @@
       "source": "plans.md",
       "contexts": [
         {
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
+        },
+        {
           "text": "Returns of Physical Items: Return shipping is free for defective items and costs $6.99 otherwise.",
           "raw": "Return shipping is free for defective items and costs $6.99 otherwise.",
           "source": "returns.md"
-        },
-        {
-          "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
-          "raw": "Pro customers get priority replies within 4 business hours.",
-          "source": "support.md"
         },
         {
           "text": "Subscription Plans: The Pro plan costs $99.99 per month and includes priority support.",
@@ -307,14 +307,14 @@
           "source": "plans.md"
         },
         {
-          "text": "Support Hours: Email support replies within 1 business day on Starter.",
-          "raw": "Email support replies within 1 business day on Starter.",
+          "text": "Support Hours: Enterprise customers can request a quarterly support review call.",
+          "raw": "Enterprise customers can request a quarterly support review call.",
           "source": "support.md"
         },
         {
-          "text": "Security and Privacy: Customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher.",
-          "raw": "Customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher.",
-          "source": "security.md"
+          "text": "Cancellation: A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "raw": "A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "source": "cancel.md"
         }
       ],
       "rank": 1,
@@ -335,14 +335,14 @@
           "source": "plans.md"
         },
         {
-          "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
-          "raw": "Customers can request a full refund within 30 days of purchase.",
-          "source": "refunds.md"
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
         },
         {
-          "text": "Refund Policy: Only orders in delivered or shipped status are eligible for a refund.",
-          "raw": "Only orders in delivered or shipped status are eligible for a refund.",
-          "source": "refunds.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         }
       ],
       "rank": 1,
@@ -376,7 +376,7 @@
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.99999999995,
-      "answer": "The Standard plan permits 100 API requests per minute.",
+      "answer": "The Standard plan permits 100 API calls per minute.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -396,9 +396,9 @@
           "source": "api.md"
         },
         {
-          "text": "Support Hours: Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
-          "raw": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
-          "source": "support.md"
+          "text": "Subscription Plans: The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.",
+          "raw": "The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.",
+          "source": "plans.md"
         }
       ],
       "rank": 1,
@@ -414,6 +414,11 @@
       "source": "api.md",
       "contexts": [
         {
+          "text": "API Limits: API keys can be rotated from the Developer settings page without downtime.",
+          "raw": "API keys can be rotated from the Developer settings page without downtime.",
+          "source": "api.md"
+        },
+        {
           "text": "API Limits: The Standard plan allows 100 API requests per minute.",
           "raw": "The Standard plan allows 100 API requests per minute.",
           "source": "api.md"
@@ -422,11 +427,6 @@
           "text": "API Limits: The Enterprise plan allows 1000 API requests per minute.",
           "raw": "The Enterprise plan allows 1000 API requests per minute.",
           "source": "api.md"
-        },
-        {
-          "text": "Returns of Physical Items: Physical items can be returned within 14 days of delivery in original packaging.",
-          "raw": "Physical items can be returned within 14 days of delivery in original packaging.",
-          "source": "returns.md"
         }
       ],
       "rank": null,
@@ -475,14 +475,14 @@
           "source": "password.md"
         },
         {
-          "text": "Subscription Plans: Annual billing gives a 15 percent discount on any plan.",
-          "raw": "Annual billing gives a 15 percent discount on any plan.",
-          "source": "plans.md"
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
         },
         {
-          "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
-          "raw": "Customers can request a full refund within 30 days of purchase.",
-          "source": "refunds.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         }
       ],
       "rank": 1,
@@ -503,22 +503,22 @@
           "source": "password.md"
         },
         {
+          "text": "Security and Privacy: Single sign-on sessions expire after 12 hours of inactivity.",
+          "raw": "Single sign-on sessions expire after 12 hours of inactivity.",
+          "source": "security.md"
+        },
+        {
           "text": "Cancellation: Account data is kept for 60 days after cancellation and then permanently deleted.",
           "raw": "Account data is kept for 60 days after cancellation and then permanently deleted.",
           "source": "cancel.md"
-        },
-        {
-          "text": "Account Access: Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
-          "raw": "Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
-          "source": "password.md"
         }
       ],
-      "rank": 3,
-      "non_llm_context_recall": 1.0,
-      "non_llm_context_precision": 0.3333333333,
-      "answer": "After several wrong password attempts, the account is locked for 15 minutes.",
-      "faithfulness": 1.0,
-      "llm_context_recall": 1.0
+      "rank": null,
+      "non_llm_context_recall": 0.0,
+      "non_llm_context_precision": 0.0,
+      "answer": "I’m sorry, but I don’t know.",
+      "faithfulness": 0.0,
+      "llm_context_recall": 0.0
     },
     {
       "question": "Where do I turn on two-factor authentication?",
@@ -536,9 +536,9 @@
           "source": "integrations.md"
         },
         {
-          "text": "Support Hours: Email support replies within 1 business day on Starter.",
-          "raw": "Email support replies within 1 business day on Starter.",
-          "source": "support.md"
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
         }
       ],
       "rank": 1,
@@ -592,9 +592,9 @@
           "source": "integrations.md"
         },
         {
-          "text": "Subscription Plans: Annual billing gives a 15 percent discount on any plan.",
-          "raw": "Annual billing gives a 15 percent discount on any plan.",
-          "source": "plans.md"
+          "text": "Billing and Invoices: Billing contacts can be changed by any admin from the Billing page.",
+          "raw": "Billing contacts can be changed by any admin from the Billing page.",
+          "source": "invoices.md"
         }
       ],
       "rank": 1,
@@ -643,20 +643,20 @@
           "source": "invoices.md"
         },
         {
+          "text": "Support Hours: Enterprise customers can request a quarterly support review call.",
+          "raw": "Enterprise customers can request a quarterly support review call.",
+          "source": "support.md"
+        },
+        {
           "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
           "raw": "Customers can request a full refund within 30 days of purchase.",
           "source": "refunds.md"
-        },
-        {
-          "text": "Cancellation: A subscription can be cancelled at any time and stays active until the end of the paid period.",
-          "raw": "A subscription can be cancelled at any time and stays active until the end of the paid period.",
-          "source": "cancel.md"
         }
       ],
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "From the Billing page – you can download the VAT invoice as a PDF there.",
+      "answer": "From the Billing page.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -671,20 +671,20 @@
           "source": "cancel.md"
         },
         {
-          "text": "Account Access: Password reset links expire after 24 hours.",
-          "raw": "Password reset links expire after 24 hours.",
-          "source": "password.md"
-        },
-        {
           "text": "Cancellation: A subscription can be cancelled at any time and stays active until the end of the paid period.",
           "raw": "A subscription can be cancelled at any time and stays active until the end of the paid period.",
           "source": "cancel.md"
+        },
+        {
+          "text": "Account Access: Password reset links expire after 24 hours.",
+          "raw": "Password reset links expire after 24 hours.",
+          "source": "password.md"
         }
       ],
-      "rank": 3,
+      "rank": 2,
       "non_llm_context_recall": 1.0,
-      "non_llm_context_precision": 0.3333333333,
-      "answer": "Your access remains active until the end of the paid period.",
+      "non_llm_context_precision": 0.49999999995,
+      "answer": "Your access remains active until the end of the current paid period.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -704,15 +704,15 @@
           "source": "cancel.md"
         },
         {
-          "text": "Account Access: Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
-          "raw": "Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
-          "source": "password.md"
+          "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
+          "raw": "Pro customers get priority replies within 4 business hours.",
+          "source": "support.md"
         }
       ],
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "No, you don’t receive a prorated refund for the unused days.",
+      "answer": "No, you don’t receive a refund for the unused days.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -788,15 +788,15 @@
           "source": "support.md"
         },
         {
-          "text": "API Limits: Every API response includes rate limit headers showing the remaining quota.",
-          "raw": "Every API response includes rate limit headers showing the remaining quota.",
-          "source": "api.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         }
       ],
       "rank": 2,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.49999999995,
-      "answer": "Pro support replies within 4 business hours.",
+      "answer": "Pro support responses are prioritized within 4 business hours.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -806,6 +806,11 @@
       "source": "support.md",
       "contexts": [
         {
+          "text": "Support Hours: Enterprise customers can request a quarterly support review call.",
+          "raw": "Enterprise customers can request a quarterly support review call.",
+          "source": "support.md"
+        },
+        {
           "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
           "raw": "Pro customers get priority replies within 4 business hours.",
           "source": "support.md"
@@ -814,16 +819,11 @@
           "text": "Support Hours: Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
           "raw": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
           "source": "support.md"
-        },
-        {
-          "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
-          "raw": "Customers can request a full refund within 30 days of purchase.",
-          "source": "refunds.md"
         }
       ],
-      "rank": 2,
+      "rank": 3,
       "non_llm_context_recall": 1.0,
-      "non_llm_context_precision": 0.49999999995,
+      "non_llm_context_precision": 0.3333333333,
       "answer": "Enterprise customers can call support Monday to Friday, 9 am to 6 pm Eastern Time.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
@@ -880,7 +880,7 @@
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "Audit logs are kept for 12 months.",
+      "answer": "Audit logs are kept for 12 months.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -900,15 +900,15 @@
           "source": "cancel.md"
         },
         {
-          "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
-          "raw": "Customers can request a full refund within 30 days of purchase.",
-          "source": "refunds.md"
+          "text": "Support Hours: Enterprise customers can request a quarterly support review call.",
+          "raw": "Enterprise customers can request a quarterly support review call.",
+          "source": "support.md"
         }
       ],
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "10 business days.",
+      "answer": "It takes up to 10 business days to receive a data export.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -936,7 +936,7 @@
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "You can cancel an order for free until it moves to shipped status.",
+      "answer": "You can cancel an order free of charge until it moves to shipped status.",
       "faithfulness": 0.5,
       "llm_context_recall": 1.0
     },
@@ -992,7 +992,7 @@
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "No. Address changes are only allowed while the order is still in processing status, so you can’t change it after it ships.",
+      "answer": "No – address changes are only allowed while the order is still in processing. Once it ships, the delivery address cannot be changed.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     },
@@ -1007,19 +1007,19 @@
           "source": "returns.md"
         },
         {
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
+        },
+        {
           "text": "Returns of Physical Items: Physical items can be returned within 14 days of delivery in original packaging.",
           "raw": "Physical items can be returned within 14 days of delivery in original packaging.",
           "source": "returns.md"
-        },
-        {
-          "text": "Cancellation: Account data is kept for 60 days after cancellation and then permanently deleted.",
-          "raw": "Account data is kept for 60 days after cancellation and then permanently deleted.",
-          "source": "cancel.md"
         }
       ],
-      "rank": 2,
+      "rank": 3,
       "non_llm_context_recall": 1.0,
-      "non_llm_context_precision": 0.49999999995,
+      "non_llm_context_precision": 0.3333333333,
       "answer": "The return window for physical goods is 14 days from delivery.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
@@ -1035,13 +1035,13 @@
           "source": "returns.md"
         },
         {
-          "text": "Shipping: Orders over $75 qualify for free standard shipping.",
-          "raw": "Orders over $75 qualify for free standard shipping.",
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
           "source": "shipping.md"
         },
         {
-          "text": "Shipping: Express shipping takes 2 business days and costs $14.99.",
-          "raw": "Express shipping takes 2 business days and costs $14.99.",
+          "text": "Shipping: Orders over $75 qualify for free standard shipping.",
+          "raw": "Orders over $75 qualify for free standard shipping.",
           "source": "shipping.md"
         }
       ],
@@ -1091,14 +1091,14 @@
           "source": "teams.md"
         },
         {
+          "text": "Order Management: Orders in processing status can be split into multiple shipments at no extra cost.",
+          "raw": "Orders in processing status can be split into multiple shipments at no extra cost.",
+          "source": "orders.md"
+        },
+        {
           "text": "Subscription Plans: The Pro plan costs $99.99 per month and includes priority support.",
           "raw": "The Pro plan costs $99.99 per month and includes priority support.",
           "source": "plans.md"
-        },
-        {
-          "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
-          "raw": "Pro customers get priority replies within 4 business hours.",
-          "source": "support.md"
         }
       ],
       "rank": 1,
@@ -1124,8 +1124,8 @@
           "source": "teams.md"
         },
         {
-          "text": "Team Accounts: The Pro plan includes up to 10 team members; additional seats cost $8 per month.",
-          "raw": "The Pro plan includes up to 10 team members; additional seats cost $8 per month.",
+          "text": "Team Accounts: Viewer role members can read all workspace content but cannot edit it.",
+          "raw": "Viewer role members can read all workspace content but cannot edit it.",
           "source": "teams.md"
         }
       ],
@@ -1152,9 +1152,9 @@
           "source": "teams.md"
         },
         {
-          "text": "Integrations: Webhooks retry failed deliveries up to 5 times with exponential backoff.",
-          "raw": "Webhooks retry failed deliveries up to 5 times with exponential backoff.",
-          "source": "integrations.md"
+          "text": "Team Accounts: Viewer role members can read all workspace content but cannot edit it.",
+          "raw": "Viewer role members can read all workspace content but cannot edit it.",
+          "source": "teams.md"
         }
       ],
       "rank": 2,
@@ -1231,20 +1231,384 @@
           "source": "integrations.md"
         },
         {
-          "text": "Billing and Invoices: Payments are accepted by credit card and bank transfer; bank transfer is available only on annual plans.",
-          "raw": "Payments are accepted by credit card and bank transfer; bank transfer is available only on annual plans.",
-          "source": "invoices.md"
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
         },
         {
-          "text": "Security and Privacy: Data exports are available on request and delivered within 10 business days.",
-          "raw": "Data exports are available on request and delivered within 10 business days.",
+          "text": "Security and Privacy: Single sign-on sessions expire after 12 hours of inactivity.",
+          "raw": "Single sign-on sessions expire after 12 hours of inactivity.",
           "source": "security.md"
         }
       ],
       "rank": 1,
       "non_llm_context_recall": 1.0,
       "non_llm_context_precision": 0.9999999999,
-      "answer": "No, SAML single sign‑on is only available on the Enterprise plan.",
+      "answer": "No. SAML single sign‑on is only available on the Enterprise plan.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Can I rotate my API key without any downtime?",
+      "reference_context": "API keys can be rotated from the Developer settings page without downtime.",
+      "source": "api.md",
+      "contexts": [
+        {
+          "text": "API Limits: API keys can be rotated from the Developer settings page without downtime.",
+          "raw": "API keys can be rotated from the Developer settings page without downtime.",
+          "source": "api.md"
+        },
+        {
+          "text": "Billing and Invoices: Billing contacts can be changed by any admin from the Billing page.",
+          "raw": "Billing contacts can be changed by any admin from the Billing page.",
+          "source": "invoices.md"
+        },
+        {
+          "text": "API Limits: The Standard plan allows 100 API requests per minute.",
+          "raw": "The Standard plan allows 100 API requests per minute.",
+          "source": "api.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes – you can rotate your API key from the Developer settings page without any downtime.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "If I cancelled, can I turn my subscription back on?",
+      "reference_context": "A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+      "source": "cancel.md",
+      "contexts": [
+        {
+          "text": "Cancellation: A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "raw": "A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "source": "cancel.md"
+        },
+        {
+          "text": "Cancellation: A subscription can be cancelled at any time and stays active until the end of the paid period.",
+          "raw": "A subscription can be cancelled at any time and stays active until the end of the paid period.",
+          "source": "cancel.md"
+        },
+        {
+          "text": "Subscription Plans: Annual billing gives a 15 percent discount on any plan.",
+          "raw": "Annual billing gives a 15 percent discount on any plan.",
+          "source": "plans.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes – you can reactivate a cancelled subscription within 30 days, and all your settings will be preserved.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Where do the Slack integration notifications get posted?",
+      "reference_context": "The Slack integration posts notifications to a channel chosen during setup.",
+      "source": "integrations.md",
+      "contexts": [
+        {
+          "text": "Integrations: The Slack integration posts notifications to a channel chosen during setup.",
+          "raw": "The Slack integration posts notifications to a channel chosen during setup.",
+          "source": "integrations.md"
+        },
+        {
+          "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
+          "raw": "Pro customers get priority replies within 4 business hours.",
+          "source": "support.md"
+        },
+        {
+          "text": "Integrations: Native integrations are available for Slack, Jira and Salesforce.",
+          "raw": "Native integrations are available for Slack, Jira and Salesforce.",
+          "source": "integrations.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "They’re posted to the Slack channel you select during the integration setup.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Who is allowed to change the billing contact?",
+      "reference_context": "Billing contacts can be changed by any admin from the Billing page.",
+      "source": "invoices.md",
+      "contexts": [
+        {
+          "text": "Team Accounts: Only the Owner role can change billing details or delete the workspace.",
+          "raw": "Only the Owner role can change billing details or delete the workspace.",
+          "source": "teams.md"
+        },
+        {
+          "text": "Support Hours: Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
+          "raw": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
+          "source": "support.md"
+        },
+        {
+          "text": "Billing and Invoices: Billing contacts can be changed by any admin from the Billing page.",
+          "raw": "Billing contacts can be changed by any admin from the Billing page.",
+          "source": "invoices.md"
+        }
+      ],
+      "rank": 3,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.3333333333,
+      "answer": "Any admin can change the billing contact.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Can one order be split into several shipments?",
+      "reference_context": "Orders in processing status can be split into multiple shipments at no extra cost.",
+      "source": "orders.md",
+      "contexts": [
+        {
+          "text": "Order Management: Orders in processing status can be split into multiple shipments at no extra cost.",
+          "raw": "Orders in processing status can be split into multiple shipments at no extra cost.",
+          "source": "orders.md"
+        },
+        {
+          "text": "Order Management: Orders can be cancelled free of charge until they move to shipped status.",
+          "raw": "Orders can be cancelled free of charge until they move to shipped status.",
+          "source": "orders.md"
+        },
+        {
+          "text": "Order Management: Address changes are possible only while the order is in processing status.",
+          "raw": "Address changes are possible only while the order is in processing status.",
+          "source": "orders.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes—orders in processing status can be split into multiple shipments at no extra cost.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Can I sign in with a passkey?",
+      "reference_context": "Passkeys are supported as a sign-in method on all plans.",
+      "source": "password.md",
+      "contexts": [
+        {
+          "text": "Account Access: Passkeys are supported as a sign-in method on all plans.",
+          "raw": "Passkeys are supported as a sign-in method on all plans.",
+          "source": "password.md"
+        },
+        {
+          "text": "Security and Privacy: Customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher.",
+          "raw": "Customer data is encrypted at rest with AES-256 and in transit with TLS 1.2 or higher.",
+          "source": "security.md"
+        },
+        {
+          "text": "Cancellation: A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "raw": "A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "source": "cancel.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes, you can sign in with a passkey.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Is there a free trial available?",
+      "reference_context": "A 14-day free trial is available on the Starter and Pro plans.",
+      "source": "plans.md",
+      "contexts": [
+        {
+          "text": "Subscription Plans: A 14-day free trial is available on the Starter and Pro plans.",
+          "raw": "A 14-day free trial is available on the Starter and Pro plans.",
+          "source": "plans.md"
+        },
+        {
+          "text": "Returns of Physical Items: Return shipping is free for defective items and costs $6.99 otherwise.",
+          "raw": "Return shipping is free for defective items and costs $6.99 otherwise.",
+          "source": "returns.md"
+        },
+        {
+          "text": "Integrations: Single sign-on through SAML 2.0 is available on the Enterprise plan only.",
+          "raw": "Single sign-on through SAML 2.0 is available on the Enterprise plan only.",
+          "source": "integrations.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes – a 14‑day free trial is available on the Starter and Pro plans.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "How do I check the status of my refund?",
+      "reference_context": "Refund status can be checked from the Orders page once a request is submitted.",
+      "source": "refunds.md",
+      "contexts": [
+        {
+          "text": "Refund Policy: Refund status can be checked from the Orders page once a request is submitted.",
+          "raw": "Refund status can be checked from the Orders page once a request is submitted.",
+          "source": "refunds.md"
+        },
+        {
+          "text": "Refund Policy: Customers can request a full refund within 30 days of purchase.",
+          "raw": "Customers can request a full refund within 30 days of purchase.",
+          "source": "refunds.md"
+        },
+        {
+          "text": "Refund Policy: Only orders in delivered or shipped status are eligible for a refund.",
+          "raw": "Only orders in delivered or shipped status are eligible for a refund.",
+          "source": "refunds.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Check the Orders page after you’ve submitted a refund request.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Is there a restocking fee if I lost the original packaging?",
+      "reference_context": "Items returned without original packaging are subject to a 15 percent restocking fee.",
+      "source": "returns.md",
+      "contexts": [
+        {
+          "text": "Returns of Physical Items: Items returned without original packaging are subject to a 15 percent restocking fee.",
+          "raw": "Items returned without original packaging are subject to a 15 percent restocking fee.",
+          "source": "returns.md"
+        },
+        {
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
+        },
+        {
+          "text": "Returns of Physical Items: Physical items can be returned within 14 days of delivery in original packaging.",
+          "raw": "Physical items can be returned within 14 days of delivery in original packaging.",
+          "source": "returns.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes – a 15 % restocking fee applies if the item is returned without its original packaging.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "After how long does an SSO session expire?",
+      "reference_context": "Single sign-on sessions expire after 12 hours of inactivity.",
+      "source": "security.md",
+      "contexts": [
+        {
+          "text": "Account Access: Password reset links expire after 24 hours.",
+          "raw": "Password reset links expire after 24 hours.",
+          "source": "password.md"
+        },
+        {
+          "text": "Security and Privacy: Single sign-on sessions expire after 12 hours of inactivity.",
+          "raw": "Single sign-on sessions expire after 12 hours of inactivity.",
+          "source": "security.md"
+        },
+        {
+          "text": "Cancellation: Cancelling does not trigger a prorated refund for the unused part of the period.",
+          "raw": "Cancelling does not trigger a prorated refund for the unused part of the period.",
+          "source": "cancel.md"
+        }
+      ],
+      "rank": 2,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.49999999995,
+      "answer": "An SSO session expires after 12 hours of inactivity.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Will I need to sign for my delivery?",
+      "reference_context": "A signature is required on delivery for orders over $200.",
+      "source": "shipping.md",
+      "contexts": [
+        {
+          "text": "Shipping: A signature is required on delivery for orders over $200.",
+          "raw": "A signature is required on delivery for orders over $200.",
+          "source": "shipping.md"
+        },
+        {
+          "text": "Account Access: Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
+          "raw": "Accounts are locked for 15 minutes after 5 failed sign-in attempts.",
+          "source": "password.md"
+        },
+        {
+          "text": "Support Hours: Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
+          "raw": "Phone support is open Monday to Friday, 9am to 6pm Eastern Time, for Enterprise only.",
+          "source": "support.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "If your order is over $200, a signature is required on delivery.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "Can Enterprise customers get a quarterly support review?",
+      "reference_context": "Enterprise customers can request a quarterly support review call.",
+      "source": "support.md",
+      "contexts": [
+        {
+          "text": "Support Hours: Enterprise customers can request a quarterly support review call.",
+          "raw": "Enterprise customers can request a quarterly support review call.",
+          "source": "support.md"
+        },
+        {
+          "text": "Support Hours: Pro customers get priority replies within 4 business hours.",
+          "raw": "Pro customers get priority replies within 4 business hours.",
+          "source": "support.md"
+        },
+        {
+          "text": "Subscription Plans: The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.",
+          "raw": "The Enterprise plan costs $499.99 per month per license and includes a dedicated support manager.",
+          "source": "plans.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "Yes, Enterprise customers can request a quarterly support review call.",
+      "faithfulness": 1.0,
+      "llm_context_recall": 1.0
+    },
+    {
+      "question": "What can a member with the Viewer role do?",
+      "reference_context": "Viewer role members can read all workspace content but cannot edit it.",
+      "source": "teams.md",
+      "contexts": [
+        {
+          "text": "Team Accounts: Viewer role members can read all workspace content but cannot edit it.",
+          "raw": "Viewer role members can read all workspace content but cannot edit it.",
+          "source": "teams.md"
+        },
+        {
+          "text": "Cancellation: A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "raw": "A cancelled subscription can be reactivated within 30 days with all settings preserved.",
+          "source": "cancel.md"
+        },
+        {
+          "text": "Team Accounts: Only the Owner role can change billing details or delete the workspace.",
+          "raw": "Only the Owner role can change billing details or delete the workspace.",
+          "source": "teams.md"
+        }
+      ],
+      "rank": 1,
+      "non_llm_context_recall": 1.0,
+      "non_llm_context_precision": 0.9999999999,
+      "answer": "A Viewer can read all workspace content but cannot edit it.",
       "faithfulness": 1.0,
       "llm_context_recall": 1.0
     }

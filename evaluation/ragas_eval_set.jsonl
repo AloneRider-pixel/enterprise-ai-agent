@@ -42,3 +42,16 @@
 {"question": "Which tools have native integrations?", "reference_context": "Native integrations are available for Slack, Jira and Salesforce.", "source": "integrations.md"}
 {"question": "How many times are failed webhook deliveries retried?", "reference_context": "Webhooks retry failed deliveries up to 5 times with exponential backoff.", "source": "integrations.md"}
 {"question": "Is SAML single sign-on available on Pro?", "reference_context": "Single sign-on through SAML 2.0 is available on the Enterprise plan only.", "source": "integrations.md"}
+{"question": "Can I rotate my API key without any downtime?", "reference_context": "API keys can be rotated from the Developer settings page without downtime.", "source": "api.md"}
+{"question": "If I cancelled, can I turn my subscription back on?", "reference_context": "A cancelled subscription can be reactivated within 30 days with all settings preserved.", "source": "cancel.md"}
+{"question": "Where do the Slack integration notifications get posted?", "reference_context": "The Slack integration posts notifications to a channel chosen during setup.", "source": "integrations.md"}
+{"question": "Who is allowed to change the billing contact?", "reference_context": "Billing contacts can be changed by any admin from the Billing page.", "source": "invoices.md"}
+{"question": "Can one order be split into several shipments?", "reference_context": "Orders in processing status can be split into multiple shipments at no extra cost.", "source": "orders.md"}
+{"question": "Can I sign in with a passkey?", "reference_context": "Passkeys are supported as a sign-in method on all plans.", "source": "password.md"}
+{"question": "Is there a free trial available?", "reference_context": "A 14-day free trial is available on the Starter and Pro plans.", "source": "plans.md"}
+{"question": "How do I check the status of my refund?", "reference_context": "Refund status can be checked from the Orders page once a request is submitted.", "source": "refunds.md"}
+{"question": "Is there a restocking fee if I lost the original packaging?", "reference_context": "Items returned without original packaging are subject to a 15 percent restocking fee.", "source": "returns.md"}
+{"question": "After how long does an SSO session expire?", "reference_context": "Single sign-on sessions expire after 12 hours of inactivity.", "source": "security.md"}
+{"question": "Will I need to sign for my delivery?", "reference_context": "A signature is required on delivery for orders over $200.", "source": "shipping.md"}
+{"question": "Can Enterprise customers get a quarterly support review?", "reference_context": "Enterprise customers can request a quarterly support review call.", "source": "support.md"}
+{"question": "What can a member with the Viewer role do?", "reference_context": "Viewer role members can read all workspace content but cannot edit it.", "source": "teams.md"}

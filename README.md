@@ -107,25 +107,25 @@ Measured at commit `f5492b4` (Python 3.12, local PostgreSQL 16 + pgvector provis
 - 5 checked-in cases across 4 categories. CI validates required fields, non-empty values and unique questions, and prints the corpus SHA-256 digest on every run. It does not enforce a fixed digest, so a structurally valid corpus edit requires a fresh review of any published results.
 - Corpus fixtures are reproducible engineering tests, not production benchmarks (see [Evaluation integrity](#evaluation-integrity)).
 
-## Ragas evaluation (44 questions)
+## Ragas evaluation (57 questions)
 
 An evaluation set and a [Ragas](https://docs.ragas.io) run live in `evaluation/`. Read the scope before the numbers.
 
-**What was measured:** a small, key-free stand-in pipeline: paragraph chunks of a synthetic support knowledge base (13 documents, 44 chunks, all facts invented for a fictional company), BM25 top-3 retrieval, answers from `openai/gpt-oss-20b` (Groq free tier), judged by `openai/gpt-oss-120b`. It does **not** run the production hybrid pgvector retriever, which needs a paid OpenAI key.
+**What was measured:** a small, key-free stand-in pipeline: paragraph chunks of a synthetic support knowledge base (13 documents, 57 chunks, all facts invented for a fictional company), BM25 top-3 retrieval, answers from `openai/gpt-oss-20b` (Groq free tier), judged by `openai/gpt-oss-120b`. It does **not** run the production hybrid pgvector retriever, which needs a paid OpenAI key.
 
 | Metric | Score | Type |
 |---|---|---|
-| Hit@1 / Hit@3 / MRR (reference fact in retrieved chunks) | 0.64 / 0.89 / 0.75 | own, deterministic |
-| Ragas NonLLMContextRecall | 0.886 | Ragas, no LLM |
-| Ragas NonLLMContextPrecisionWithReference | 0.750 | Ragas, no LLM |
-| Ragas LLMContextRecall | 0.886 | Ragas, LLM judge |
-| Ragas Faithfulness | 0.852 | Ragas, LLM judge |
+| Hit@1 / Hit@3 / MRR (reference fact in retrieved chunks) | 0.67 / 0.91 / 0.77 | own, deterministic |
+| Ragas NonLLMContextRecall | 0.912 | Ragas, no LLM |
+| Ragas NonLLMContextPrecisionWithReference | 0.775 | Ragas, no LLM |
+| Ragas LLMContextRecall | 0.912 | Ragas, LLM judge |
+| Ragas Faithfulness | 0.904 | Ragas, LLM judge |
 
-Eval-set size: **44 questions**, one per KB fact, written by the author as paraphrases (`evaluation/ragas_eval_set.jsonl`). Raw per-sample output: `evaluation/results/ragas_results.json`. Reproduce: `pip install -r evaluation/requirements-eval.txt`, then `GROQ_API_KEY=... python evaluation/run_ragas_eval.py --offset 0 --limit 6` in batches (free-tier token limits), then `--summarize`. Run on 2026-12-04.
+Eval-set size: **57 questions**, one per KB fact, written by the author as paraphrases (`evaluation/ragas_eval_set.jsonl`). Raw per-sample output: `evaluation/results/ragas_results.json`. Reproduce: `pip install -r evaluation/requirements-eval.txt`, then `GROQ_API_KEY=... python evaluation/run_ragas_eval.py --offset 0 --limit 6` in batches (free-tier token limits), then `--summarize`. Run on 2026-12-06.
 
 **Limitations**
-- 44 questions on a synthetic corpus written by the same author: a smoke test, not a benchmark, and not evidence of production quality.
-- Faithfulness is 0 for answers where the model said "I don't know" and for at least one correct answer, so it understates quality and carries judge noise. One judge model, no repeat runs, no confidence intervals.
+- 57 questions on a synthetic corpus written by the same author: a smoke test, not a benchmark, and not evidence of production quality.
+- Retrieval missed the reference fact in the top 3 chunks for 5 of 57 questions, and faithfulness is 0 for answers where the model said "I don't know" and for at least one correct answer, so it understates quality and carries judge noise. One judge model, no repeat runs, no confidence intervals.
 - BM25 on short, keyword-rich facts is an easy retrieval task. The production retriever and OpenAI embeddings were not evaluated.
 - Answer relevancy and Ragas embedding metrics were not run (no free embedding endpoint wired in).
 - While building this, the project's `TextChunker` was observed splitting mid-word at small chunk sizes (chunks starting with a cut-off letter), so the eval uses paragraph chunks instead. Not investigated further.
