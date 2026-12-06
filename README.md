@@ -130,6 +130,27 @@ Eval-set size: **57 questions**, one per KB fact, written by the author as parap
 - Answer relevancy and Ragas embedding metrics were not run (no free embedding endpoint wired in).
 - While building this, the project's `TextChunker` was observed splitting mid-word at small chunk sizes (chunks starting with a cut-off letter), so the eval uses paragraph chunks instead. Not investigated further.
 
+## Public-dataset and dense-retrieval evaluation (2026-12-06)
+
+Two further evaluations live in `evaluation/`. Both use **free local embeddings** (fastembed, `BAAI/bge-small-en-v1.5`, runs on CPU, no API key) with cosine similarity - the same ranking pgvector's `<=>` operator computes, but run in numpy here, not inside the Postgres/pgvector service. The production hybrid retriever itself was still not run (it needs a paid OpenAI key).
+
+**Real public dataset** (`evaluation/public_eval_set.json`, `run_public_eval.py`): a frozen sample of the [SQuAD v1.1](https://rajpurkar.github.io/SQuAD-explorer/) dev set (CC BY-SA 4.0) - 60 questions over a 288-paragraph corpus from 5 Wikipedia articles. Paragraphs are embedded in ~1000-char windows, max-pooled per paragraph.
+
+| Retriever | Hit@1 | Hit@3 | MRR |
+|---|---|---|---|
+| BM25 | 0.733 | 0.883 | 0.808 |
+| Dense (local embeddings) | 0.783 | 0.933 | 0.853 |
+
+Answer path (dense retrieval -> `openai/gpt-oss-20b` answers -> `openai/gpt-oss-120b` Ragas judge): on the **18 of 60** questions the free-tier judge completed before its rate limit, faithfulness 0.944, LLM context recall 1.0, and the generated answer contained the gold answer text in 50% of cases. Raw output: `evaluation/results/public_results.json`.
+
+**Dense vs BM25 on the synthetic KB** (`run_synthetic_dense.py`, same 57 questions as the Ragas run, deterministic, no LLM): dense retrieval reaches hit@1 **0.947**, hit@3 **1.000**, MRR **0.974**; BM25 measured by this script: hit@1 0.667, hit@3 0.930, MRR 0.781 (BM25 tie-breaking differs slightly from `run_ragas_eval.py`, hence the small difference from the table above). Raw output: `evaluation/results/synthetic_dense_retrieval.json`.
+
+**Limitations**
+- The SQuAD sample is 60 questions from 5 articles: real public data, but a small slice, and Wikipedia paragraphs are an easier domain than noisy enterprise docs.
+- LLM-judged answer metrics cover only 18 of 60 SQuAD questions (Groq free-tier rate limits); treat them as indicative, not final.
+- Dense retrieval used windowed embeddings with max pooling, not the repository's chunking or pgvector tables.
+- Same single-judge and no-confidence-interval caveats as the Ragas section.
+
 ## Security model
 
 Treat prompts, uploaded documents, retrieved text, model output, and tool arguments as untrusted inputs. Keep credentials server-side, enforce owner scoping, preserve authorization gates for side effects, and keep validation fail-closed.
