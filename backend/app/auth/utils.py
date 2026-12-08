@@ -2,6 +2,8 @@
 Authentication utilities.
 JWT token creation, verification, and password hashing.
 """
+import base64
+import hashlib
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -12,18 +14,42 @@ import jwt
 from app.config import settings
 
 
+def _prehash(password: str) -> bytes:
+    """SHA-256 pre-hash, base64-encoded.
+
+    bcrypt accepts at most 72 input bytes and bcrypt>=5 raises ValueError for
+    longer input. Pre-hashing maps passwords of any length (the schema allows
+    up to 128 characters) onto a fixed 44-byte input.
+    """
+    digest = hashlib.sha256(password.encode("utf-8")).digest()
+    return base64.b64encode(digest)
+
+
 def hash_password(password: str) -> str:
-    """Hash a password using bcrypt."""
+    """Hash a password using bcrypt over a SHA-256 pre-hash."""
     salt = bcrypt.gensalt()
-    return bcrypt.hashpw(password.encode("utf-8"), salt).decode("utf-8")
+    return bcrypt.hashpw(_prehash(password), salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a password against its hash."""
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"),
-        hashed_password.encode("utf-8"),
-    )
+    """Verify a password against its hash.
+
+    New hashes use the SHA-256 pre-hash. Hashes created before this change
+    used the raw password, and bcrypt<5 silently truncated passwords longer
+    than 72 bytes, so the legacy path reproduces that behavior explicitly.
+    """
+    try:
+        if bcrypt.checkpw(_prehash(plain_password), hashed_password.encode("utf-8")):
+            return True
+    except ValueError:
+        pass
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8")[:72],
+            hashed_password.encode("utf-8"),
+        )
+    except ValueError:
+        return False
 
 
 def create_access_token(
