@@ -14,7 +14,6 @@ from app.evaluation.metrics import (
     compute_context_recall,
     compute_faithfulness,
 )
-from app.services.cost_tracker import cost_tracker
 
 logger = logging.getLogger(__name__)
 

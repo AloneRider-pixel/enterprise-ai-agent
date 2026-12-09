@@ -2,11 +2,10 @@
 Text chunking strategies for document processing.
 Implements recursive character splitting with overlap preservation.
 """
-import hashlib
 import logging
 import re
 import uuid
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 import tiktoken
 

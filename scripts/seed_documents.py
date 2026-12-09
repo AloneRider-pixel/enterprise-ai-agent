@@ -9,7 +9,7 @@ import os
 # Add parent directory to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 
-from app.database import vector_store, init_database
+from app.database import vector_store
 from app.rag.chunking import text_chunker
 from app.rag.embeddings import embedding_service
 
@@ -248,7 +248,7 @@ async def seed():
                 embedding=embedding,
                 metadata=chunk["metadata"],
             )
-        print(f"  ✓ Stored in pgvector")
+        print("  ✓ Stored in pgvector")
     
     print(f"\n✅ Seeding complete! {len(SAMPLE_DOCUMENTS)} documents indexed.")
 

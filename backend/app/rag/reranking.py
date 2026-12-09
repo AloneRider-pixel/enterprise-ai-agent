@@ -5,7 +5,6 @@ Improves retrieval quality by re-scoring chunks with a more powerful model.
 import logging
 from typing import Dict, List, Optional
 
-import numpy as np
 
 from app.config import settings
 

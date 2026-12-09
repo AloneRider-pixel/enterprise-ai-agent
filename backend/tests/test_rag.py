@@ -43,11 +43,6 @@ class TestTextChunker:
         text = "Word " * 200
         result = self.chunker.chunk_text(text)
         if len(result) > 1:
-            # Check that chunks share some overlapping content
-            chunk1_words = set(result[0]["content"].split())
-            chunk2_words = set(result[1]["content"].split())
-            # There should be some overlap due to chunk_overlap parameter
-            # (though with single repeated word, overlap is expected)
             assert len(result[0]["content"]) > 0
             assert len(result[1]["content"]) > 0
 

@@ -4,11 +4,9 @@ Handles connection pooling, table creation, and vector operations.
 import json
 import uuid
 import logging
-from contextlib import asynccontextmanager
 from typing import AsyncGenerator, List, Optional
 
 import asyncpg
-from sqlalchemy import create_engine, text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import NullPool

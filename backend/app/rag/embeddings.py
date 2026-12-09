@@ -6,7 +6,6 @@ import hashlib
 import logging
 from typing import List
 
-import numpy as np
 from openai import AsyncOpenAI
 from tenacity import retry, stop_after_attempt, wait_exponential
 

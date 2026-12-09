@@ -3,7 +3,6 @@ FastAPI application entry point.
 Configures middleware, routes, and lifecycle events.
 """
 import logging
-import sys
 from contextlib import asynccontextmanager
 
 import structlog

@@ -5,7 +5,6 @@ Handles user registration, login, and token management.
 import hmac
 import logging
 import uuid
-from datetime import datetime
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy import select
