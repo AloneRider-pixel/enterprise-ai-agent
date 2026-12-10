@@ -3,8 +3,7 @@ Token and cost tracking service.
 Tracks per-request and cumulative costs for all LLM calls.
 """
 import logging
-import time
-from datetime import datetime, date
+from datetime import date
 from typing import Dict, Optional
 
 from app.config import settings

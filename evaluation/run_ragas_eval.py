@@ -18,7 +18,6 @@ import json
 import os
 import re
 import statistics
-import sys
 import time
 from pathlib import Path
 
@@ -68,7 +67,7 @@ def generate(client, q, ctxs):
             r = client.chat.completions.create(model=GENERATOR_MODEL, messages=[{"role": "user", "content": msg}],
                                                temperature=0, max_tokens=600)
             return (r.choices[0].message.content or "").strip()
-        except Exception as e:  # rate limits on the free tier
+        except Exception:  # rate limits on the free tier
             time.sleep(5 * (attempt + 1))
     return ""
 

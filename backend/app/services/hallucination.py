@@ -4,7 +4,7 @@ Uses NLI-based approach to verify response faithfulness to retrieved context.
 """
 import logging
 import re
-from typing import List, Tuple
+from typing import List
 
 from app.config import settings
 

@@ -1,7 +1,7 @@
 """Tests for the LangGraph agent components."""
 import pytest
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from unittest.mock import patch
 
 from app.agents.tools import (

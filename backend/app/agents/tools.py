@@ -5,8 +5,7 @@ Implements Order Lookup, Refund Processing, Search, and Human Escalation.
 import json
 import logging
 import uuid
-from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional
+from datetime import datetime, timezone
 
 from langchain_core.tools import tool
 

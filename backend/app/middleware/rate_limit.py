@@ -5,7 +5,7 @@ Protects the API from abuse and ensures fair usage.
 import logging
 import time
 
-from fastapi import HTTPException, Request, status
+from fastapi import Request, status
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
 

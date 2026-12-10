@@ -5,11 +5,11 @@ import logging
 import uuid
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.auth.dependencies import get_current_admin_user, get_current_user
+from app.auth.dependencies import get_current_admin_user
 from app.database import get_db
 from app.models.database import Document, QueryLog, EvaluationRun
 from app.models.schemas import EvalRequest, EvalResult, SystemMetrics, HealthResponse
