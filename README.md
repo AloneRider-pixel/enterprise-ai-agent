@@ -4,7 +4,7 @@
 [![CodeQL](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Production-oriented reference implementation for an enterprise AI support agent. It combines retrieval-augmented generation, LangGraph orchestration, authenticated APIs, document ingestion, memory, streaming, evaluation, and explicit safety boundaries.
+Reference implementation of an enterprise AI support agent. It combines retrieval-augmented generation, LangGraph orchestration, authenticated APIs, document ingestion, memory, streaming, evaluation, and explicit safety boundaries.
 
 ## What the project demonstrates
 
