@@ -1,5 +1,9 @@
 # Enterprise AI Support Agent
 
+A support agent over your own documents: hybrid retrieval with reranking, cited answers, LangGraph orchestration and JWT auth, with the evaluation published in the repo.
+
+**Measured** on a 57-question eval set (synthetic KB, BM25 stand-in - scope and limits below): Hit@3 0.91, MRR 0.77, Ragas faithfulness 0.904; test suite 30 passed.
+
 [![CI](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
