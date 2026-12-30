@@ -2,7 +2,7 @@
 
 A support agent over your own documents: hybrid retrieval with reranking, cited answers, LangGraph orchestration and JWT auth, with the evaluation published in the repo.
 
-**Measured** on a 57-question eval set (synthetic KB, BM25 stand-in - scope and limits below): Hit@3 0.91, MRR 0.77, Ragas faithfulness 0.904. The backend suite is 82 test functions; CI is green at `e51b639`.
+**Measured** on a 57-question eval set (synthetic KB, BM25 retrieval - scope and limits below): Hit@3 0.91, MRR 0.77, Ragas faithfulness 0.904. The backend suite is 82 test functions; CI is green at `e51b639`.
 
 [![CI](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml)
@@ -115,7 +115,7 @@ Counts below are read from the tree at commit `e51b639` (2026-12-25); each evalu
 
 An evaluation set and a [Ragas](https://docs.ragas.io) run live in `evaluation/`. Read the scope before the numbers.
 
-**What was measured:** a small, key-free stand-in pipeline: paragraph chunks of a synthetic support knowledge base (13 documents, 57 chunks, all facts invented for a fictional company), BM25 top-3 retrieval, answers from `openai/gpt-oss-20b` (Groq free tier), judged by `openai/gpt-oss-120b`. It does **not** run the production hybrid pgvector retriever, which needs a paid OpenAI key.
+**What was measured:** a small, key-free pipeline: paragraph chunks of a synthetic support knowledge base (13 documents, 57 chunks, all facts invented for a fictional company), BM25 top-3 retrieval, answers from `openai/gpt-oss-20b` (Groq free tier), judged by `openai/gpt-oss-120b`. It does **not** run the production hybrid pgvector retriever, which needs a paid OpenAI key.
 
 | Metric | Score | Type |
 |---|---|---|
