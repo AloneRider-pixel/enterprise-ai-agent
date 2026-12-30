@@ -1,7 +1,9 @@
 """Ragas evaluation over the synthetic support KB (evaluation/kb) and question set.
 
-Pipeline under test (a local, key-free stand-in, NOT the production hybrid pgvector retriever):
+Pipeline under test, in order:
   paragraph chunks (title prepended) -> BM25 top-k -> generator LLM answers from retrieved chunks -> Ragas scores.
+  BM25 is the sparse retrieval baseline. The service's own hybrid pgvector path needs a paid OpenAI key and is not
+  what this run measures.
 
 Metrics
   Non-LLM (no key): hit@k, MRR, Ragas NonLLMContextRecall, NonLLMContextPrecisionWithReference.
