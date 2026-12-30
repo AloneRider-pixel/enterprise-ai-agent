@@ -2,7 +2,7 @@
 
 A support agent over your own documents: hybrid retrieval with reranking, cited answers, LangGraph orchestration and JWT auth, with the evaluation published in the repo.
 
-**Measured** on a 57-question eval set (synthetic KB, BM25 retrieval - scope and limits below): Hit@3 0.91, MRR 0.77, Ragas faithfulness 0.904. The backend suite is 82 test functions; CI is green at `e51b639`.
+**Measured** on a 57-question eval set (synthetic KB, BM25 retrieval - scope and limits below): Hit@3 0.91, MRR 0.77, Ragas faithfulness 0.904. The backend suite is 82 test functions; CI runs it on every push.
 
 [![CI](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml/badge.svg)](https://github.com/AloneRider-pixel/enterprise-ai-agent/actions/workflows/codeql.yml)
@@ -101,11 +101,11 @@ Repository CI also validates the evaluation corpus, frontend build, and containe
 
 ## Verified results
 
-Counts below are read from the tree at commit `e51b639` (2026-12-25); each evaluation section carries the date of its own run.
+Counts below are read from the tree on 2026-12-30; each evaluation section carries the date of its own run.
 
 **Test suite**
-- 82 test functions across 15 test files, counted 2026-12-30. CI runs the full suite against PostgreSQL 16 + pgvector on Python 3.12 and is green at `e51b639`; the suite does not need a live Redis. It includes the API tests that require a real database (a fresh test database needs the CI init step `app.database init_database`; drop and recreate it before rerunning the full suite).
-- Frontend: `npm run build` (Vite, Node 22) passes; the CI job "Frontend build" is green at `e51b639`.
+- 82 test functions across 15 test files, counted 2026-12-30. CI runs the full suite against PostgreSQL 16 + pgvector on Python 3.12 on every push; the suite does not need a live Redis. It includes the API tests that require a real database (a fresh test database needs the CI init step `app.database init_database`; drop and recreate it before rerunning the full suite).
+- Frontend: `npm run build` (Vite, Node 22) passes; the CI job "Frontend build" runs on every push.
 
 **Evaluation corpus integrity**
 - 5 checked-in cases across 4 categories. CI validates required fields, non-empty values and unique questions, and prints the corpus SHA-256 digest on every run. It does not enforce a fixed digest, so a structurally valid corpus edit requires a fresh review of any published results.
