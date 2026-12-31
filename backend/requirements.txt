@@ -40,7 +40,7 @@ python-multipart==0.0.37
 httpx==0.29.0
 python-dotenv==1.2.4
 structlog==26.1.0
-sse-starlette==4.0.1
+sse-starlette==5.0.0
 tenacity==9.2.1
 
 # ─── Evaluation ───
