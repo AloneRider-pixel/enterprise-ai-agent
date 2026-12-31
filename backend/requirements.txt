@@ -1,16 +1,16 @@
 # ─── Core Framework ───
-fastapi==0.168.4
+fastapi==0.170.1
 uvicorn[standard]==0.58.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
 
 # ─── AI / LangChain ───
 langchain==1.7.1
-langchain-core==1.9.6
-langgraph==1.3.5
+langchain-core==1.9.7
+langgraph==1.3.6
 langchain-openai==1.8.11
 langchain-community==0.4.2
-openai==3.74.1
+openai==3.76.1
 
 # ─── Vector Database ───
 pgvector==0.5.1
@@ -38,7 +38,7 @@ python-multipart==0.0.37
 
 # ─── Utilities ───
 httpx==0.29.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 structlog==26.1.0
 sse-starlette==4.0.1
 tenacity==9.2.1
